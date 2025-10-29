@@ -6,7 +6,7 @@
     <title>Ingredient [[${ingredient.name}]]</title>
 </head>
 
-<body th:style="|background: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,1) 90%), url('https://images.unsplash.com/photo-1544025162-d76694265947') no-repeat center center fixed; background-size: cover;|">
+<body th:style="|background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,1) 90%), url('https://images.unsplash.com/photo-1544025162-d76694265947'); background-repeat: no-repeat, no-repeat; background-position: center center, center center; background-attachment: scroll, fixed; background-size: cover, cover;|">
 
     <header>
         <th:block th:replace="~{fragments/navbar :: navbar('ingredients')}"></th:block>
@@ -29,7 +29,7 @@
                 </div>
 
                 <div th:if="${ingredient.getPizzas() != null and ingredient.getPizzas().size() > 0}" class="mt-4">
-                    <h5 class="text-warning">Used in:</h5>
+                    <h5 class="text-warning">Used in these Pizzas:</h5>
                     <div class="d-flex flex-wrap gap-2">
                         <a th:each="pizza : ${ingredient.getPizzas()}" class="badge bg-success text-light p-2 text-decoration-none" th:href="@{/pizzas/{id}(id=${pizza.id})}" th:text="${pizza.name}"></a>
                     </div>
@@ -39,7 +39,7 @@
 
                 <div>
                     <a class="btn btn-outline-light btn-lg me-3" th:href="@{/ingredients}">Back to Ingredients</a>
-                    <a class="btn btn-warning me-2 btn-lg" th:href="@{/ingredients/edit/{id}(id=${ingredient.id})}">Edit</a>
+                    <a sec:authorize="hasAuthority('ADMIN')" class="btn btn-warning me-2 btn-lg" th:href="@{/ingredients/edit/{id}(id=${ingredient.id})}">Edit</a>
                 </div>
             </div>
         </div>

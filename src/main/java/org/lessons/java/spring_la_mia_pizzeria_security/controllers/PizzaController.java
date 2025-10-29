@@ -7,6 +7,7 @@ import org.lessons.java.spring_la_mia_pizzeria_security.model.SpecialOffer;
 import org.lessons.java.spring_la_mia_pizzeria_security.repository.IngredientsRepository;
 import org.lessons.java.spring_la_mia_pizzeria_security.service.PizzaService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -33,11 +34,12 @@ public class PizzaController {
     // * INDEX
 
     @GetMapping
-    public String pizzas(Model model) {
+    public String pizzas(Model model, Authentication authentication) {
 
         List<Pizza> pizzas = pizzaService.findAll();
 
         model.addAttribute("pizzas", pizzas);
+        model.addAttribute("username", authentication.getName());
         return "pizzas/index";
     }
 

@@ -6,22 +6,27 @@
     <title>Pizza [[${pizza.name}]]</title>
 </head>
 
-<body class="bg-light-subtle text-light" th:style="|background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,1) 90%), url(${pizza.picture}) no-repeat center center fixed; background-size: cover;|">
+<body class="bg-light-subtle text-light" th:style="|background-image: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,1) 90%), url(${pizza.picture}); background-repeat: no-repeat, no-repeat; background-position: center center, center center; background-attachment: scroll, fixed; background-size: cover, cover;|">
 
     <header>
         <th:block th:replace="~{fragments/navbar :: navbar('show')}"></th:block>
     </header>
 
-    <main class="d-flex flex-column" style="min-height: calc(100vh - 100px); padding-bottom: 100px;">
+    <main class="d-flex flex-column mt-5" style="min-height: calc(100vh - 100px); padding-bottom: 100px;">
 
-        <!-- Collapsible offers removed: show a simple list instead -->
-        <div class=" d-flex justify-content-start text-center" style="min-height: 550px; padding: .5% 0 0 6%;">
-            <div style="max-width: 800px; background: radial-gradient(circle at center, rgba(0, 0, 0, 0.8) 20%, rgba(0, 0, 0, 0) 80%); backdrop-filter: blur(10px); border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);" class="p-5 pb-0 mb-0 position-relative">
+        <div class="d-flex justify-content-center justify-content-xl-start text-center" style="min-height: 550px; padding-top: .5%;">
+            <div class="mx-2 ms-lg-3 ms-xl-5 me-xl-0 px-3 px-xl-5 py-4 pb-0 mb-0 position-relative" style="max-width: 800px; background: radial-gradient(circle at center, rgba(0, 0, 0, 0.8) 20%, rgba(0, 0, 0, 0) 80%); backdrop-filter: blur(10px); border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);">
 
-                <div class="d-flex justify-content-center position-absolute top-0 start-0">
-                    <a name="" id="" class="btn btn-danger btn-lg px-4 rounded-3 fw-bold fs-5" th:href="@{/pizzas}" role="button">
-                        <i class="fas fa-arrow-left me-2"></i>Go back to the menu
+                <!-- Single inline back button visible at all sizes; styled responsively via .btn-back -->
+                <div class="mb-3 text-start">
+                    <a class="btn btn-danger btn-back" th:href="@{/pizzas}" role="button">
+                        <i class="fas fa-arrow-left me-2"></i>Back to menu
                     </a>
+                </div>
+
+                <!-- Small-screen image (keeps current behavior: image shown on smaller layouts) -->
+                <div class="mb-3 d-xl-none">
+                    <img th:if="${pizza.picture != null}" th:src="${pizza.picture}" th:alt="${pizza.name}" class="img-fluid rounded shadow mx-auto d-block" style="max-height: 400px; width: auto; object-fit: cover;" />
                 </div>
 
                 <h1 class="fw-bold pt-3 display-3" style="color: #ffd700; text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);">Pizza [[${pizza.name}]]</h1>
@@ -60,7 +65,12 @@
                                     </a>
                                 </div>
                                 <div>
-                                    <a class="btn btn-warning btn-sm" th:href="@{/special-offers/edit/{id}(id=${offer.id})}">Edit</a>
+                                    <a class="btn btn-sm btn-outline-light" th:href="@{/special-offers/{id}(id=${offer.id})}">
+                                        <i class="fas fa-eye me-1"></i> Show
+                                    </a>
+                                </div>
+                                <div sec:authorize="hasAuthority('ADMIN')">
+                                    <a class="btn btn-warning btn-sm ms-2" th:href="@{/special-offers/edit/{id}(id=${offer.id})}">Edit</a>
                                 </div>
                             </li>
                         </ul>
@@ -73,7 +83,7 @@
                     <hr>
                     <div class="my-3 d-flex gap-2">
                         <a class="btn btn-outline-light" th:href="@{/special-offers}">View all offers</a>
-                        <a class="btn btn-success fw-bold" th:href="@{/pizzas/{id}/special-offers(id=${pizza.id})}">
+                        <a sec:authorize="hasAuthority('ADMIN')" class="btn btn-success fw-bold" th:href="@{/pizzas/{id}/special-offers(id=${pizza.id})}">
                             Create a New SPECIAL Offer
                         </a>
                     </div>

@@ -1,3 +1,4 @@
+/* #region Page visibility / FOUC */
 /* Hide body until CSS is fully loaded to prevent FOUC */
 html {
     visibility: hidden;
@@ -16,6 +17,11 @@ body.loaded {
     opacity: 1;
 }
 
+/* #endregion Page visibility / FOUC */
+
+
+/* #region Global resets / performance */
+/* Disable transitions/animations during initial render to avoid jank */
 *,
 *::before,
 *::after {
@@ -23,6 +29,10 @@ body.loaded {
     animation: none !important;
 }
 
+/* #endregion Global resets / performance */
+
+
+/* #region Cards & hover effects */
 .card {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -48,10 +58,23 @@ body.loaded {
     will-change: transform;
 }
 
+/* #endregion Cards & hover effects */
+
+
+/* #region Buttons & Badges */
 .btn {
     font-weight: 500;
 }
 
+.badge {
+    padding: 0.5em 1em;
+    border-radius: 20px;
+}
+
+/* #endregion Buttons & Badges */
+
+
+/* #region Navbar / Navigation */
 .navbar {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(10px);
@@ -68,46 +91,39 @@ body.loaded {
     color: #ffd700 !important;
 }
 
+/* #endregion Navbar / Navigation */
+
+
+/* #region Forms & inputs */
 .form-control:focus {
     border-color: #0d6efd;
     box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
 
+/* #endregion Forms & inputs */
+
+
+/* #region Typography */
 h1,
 h2,
 h3 {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
+/* #endregion Typography */
+
+
+/* #region Modals */
 .modal-content {
     border-radius: 15px;
     border: none;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
-.badge {
-    padding: 0.5em 1em;
-    border-radius: 20px;
-}
+/* #endregion Modals */
 
-::-webkit-scrollbar {
-    width: 12px;
-}
 
-::-webkit-scrollbar-track {
-    background: #2c2c2c;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #666;
-    border-radius: 6px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #888;
-}
-
-/* Offers list: collapsed by default with show-all toggle */
+/* #region Offers list component */
 .offers-list {
     display: flex;
     flex-direction: column;
@@ -157,6 +173,10 @@ h3 {
     color: #ffd700;
 }
 
+/* #endregion Offers list component */
+
+
+/* #region Tables */
 .table td,
 .table th {
     vertical-align: middle;
@@ -167,4 +187,100 @@ h3 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+/* #endregion Tables */
+
+
+/* #region Layout & Footer */
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main,
+.page-content,
+.content,
+body>.container {
+    flex: 1 0 auto;
+}
+
+.site-footer {
+    flex-shrink: 0;
+    position: relative;
+    width: 100%;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.9) !important;
+    margin-top: auto;
+}
+
+/* #endregion Layout & Footer */
+
+
+/* #region Scrollbar styling */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2c2c2c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+/* #endregion Scrollbar styling */
+
+
+/* #region Media queries */
+@media (max-width: 576px) {
+    .site-footer {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+}
+
+@media (max-width: 754px) {
+    .offer-date {
+        font-size: 0.78rem;
+        padding-top: 0.35rem !important;
+        padding-bottom: 0.35rem !important;
+    }
+}
+
+/* #endregion Media queries */
+
+/* Back button on pizza show: responsive sizing and spacing */
+.btn-back {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.95rem;
+    border-radius: 0.45rem;
+}
+
+@media (min-width: 992px) {
+    .btn-back {
+        padding: 0.5rem 1.1rem;
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .btn-back {
+        padding: 0.7rem 1.4rem;
+        font-size: 1.05rem;
+        margin-left: 1rem;
+    }
 }
